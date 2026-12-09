@@ -1,0 +1,30 @@
+/* Lab : pages de démos, dans la même fenêtre Console. Tokens uniquement. */
+.l-crumbs{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.l-crumbs a{color:var(--coral);text-decoration:none}
+.l-crumbs a:hover{text-decoration:underline}
+.l-title{font-family:var(--font-title);font-weight:var(--title-weight);font-style:var(--title-style);text-transform:var(--title-transform);letter-spacing:var(--title-tracking);color:var(--c,var(--coral));font-size:clamp(28px,6vw,52px);line-height:.95;margin:0;
+  text-shadow:var(--title-shadow)}
+.l-pitch{margin:6px 0 0;color:var(--ink);max-width:70ch}
+.l-meta{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.l-meta b{color:var(--ink);font-weight:500}
+.l-tag{border:1px solid var(--line-2);border-radius:4px;padding:0 6px;font-size:11px;color:var(--muted)}
+.l-stage{border:1px solid var(--c,var(--line));border-radius:var(--radius);background:var(--panel);overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 0 32px -10px var(--c)}
+.l-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.l-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--c);border-radius:var(--radius);background:var(--panel);padding:12px;text-decoration:none;color:var(--ink);transition:box-shadow .3s,background .3s}
+.l-card:hover,.l-card:focus-visible{box-shadow:0 0 0 1px var(--c),0 0 28px -6px var(--c);background:var(--panel-2)}
+.l-card .h{display:flex;gap:8px;align-items:center;color:var(--c);font-weight:700}
+.l-card .p{color:var(--muted);font-size:12px}
+.l-card.soon{border-style:dashed;opacity:.65;pointer-events:none}
+
+/* Composants partagés par les démos (demos/_shared) */
+.d-canvas{display:block;width:100%;aspect-ratio:16/10;max-height:70vh;background:var(--window);touch-action:none}
+.d-placeholder{display:grid;place-items:center;aspect-ratio:16/10;color:var(--muted)}
+.d-toolbar{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:12px}
+.d-btn{border:1px solid var(--line-2);border-radius:5px;padding:3px 10px;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+button.d-btn{background:none}
+select.d-btn{background-color:var(--panel);padding-right:26px}
+.d-btn:hover{border-color:var(--c,var(--coral))}
+.d-btn[aria-pressed="true"]{background:var(--c,var(--coral));border-color:var(--c,var(--coral));color:var(--window)}
+.d-stat{color:var(--muted)}.d-stat b{color:var(--ink);font-weight:500;display:inline-block;min-width:4ch}
+.d-toolbar input[type="range"]{accent-color:var(--c,var(--coral))}
+.d-toolbar label{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}

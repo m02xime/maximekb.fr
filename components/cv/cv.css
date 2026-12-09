@@ -1,0 +1,48 @@
+/* CV : même fenêtre que le reste du site, mise en page de document lisible et imprimable. Tokens uniquement. */
+.cv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px}
+.cv-top a{color:var(--coral);text-decoration:none}
+.cv-top a:hover{text-decoration:underline}
+.cv-print{border:1px solid var(--coral);border-radius:999px;background:none;color:var(--coral);padding:4px 14px;font:inherit;font-size:12px;cursor:pointer}
+.cv-print:hover{background:var(--coral);color:var(--window)}
+
+.cv{display:grid;gap:22px;max-width:78ch;margin:4px auto 8px;line-height:1.6}
+.cv-head{display:grid;gap:4px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.cv-name{margin:0;font-family:var(--font-title);font-weight:var(--title-weight);font-style:var(--title-style);text-transform:var(--title-transform);letter-spacing:var(--title-tracking);line-height:var(--title-leading);color:var(--coral);font-size:clamp(30px,6vw,52px);text-shadow:var(--title-shadow)}
+.cv-title{margin:6px 0 0;font-size:15px;color:var(--ink)}
+.cv-links{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12px}
+.cv-links a{color:var(--blue);text-decoration:none}
+.cv-links a:hover{text-decoration:underline}
+.cv-sec h2{margin:0 0 8px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.cv-sec p{margin:0}
+.cv-item{display:grid;gap:4px}
+.cv-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.cv-row h3{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.cv-row h3 b{color:var(--blue)}
+.cv-period{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.cv-note{color:var(--muted);font-size:12px}
+.cv ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.cv li::marker{color:var(--coral)}
+.cv-proj b{color:var(--violet)}
+.cv-skills{margin:0;display:grid;gap:6px}
+.cv-skills div{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:12px}
+@media (max-width:520px){.cv-skills div{grid-template-columns:1fr;gap:0}}
+.cv-skills dt{color:var(--muted);font-family:var(--font-mono);font-size:12px}
+.cv-skills dd{margin:0}
+
+/* Impression / PDF : document blanc et sobre, sans fenêtre, fond animé ni boutons. */
+@media print{
+  @page{margin:14mm 16mm}
+  /* html[data-theme] (0,1,1) passe devant [data-theme="…"] (0,1,0). Pas de liste « html, … » : le minifieur la réduirait à « html » (0,0,1). */
+  html[data-theme]{--bg:#fff;--window:#fff;--window-bg:#fff;--panel:#fff;--ink:#111;--muted:#444;--dim:#555;--line:#ccc;--line-2:#bbb;
+    --coral:#b23a12;--blue:#1d4f9a;--violet:#5530b8;--green:#0f6a40;--title-shadow:none;--window-shadow:none;--page-pattern:none;color-scheme:light}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html,body{background:#fff!important;color:#111}
+  body{padding:0;font-size:10.5pt}
+  .neural-backdrop,.c-tabs,.c-cmd,.cv-top{display:none!important}
+  .c-window{border:0;box-shadow:none;max-width:none}
+  .c-screen{padding:0}
+  .cv{max-width:none;gap:14px}
+  .cv-name{font-size:26pt}
+  .cv a{color:inherit}
+  .cv-item,.cv-sec{break-inside:avoid}
+}

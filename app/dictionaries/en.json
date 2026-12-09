@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Maxime Kock-Bouabid · Full-stack product + AI developer",
+    "description": "I build solid business software and give it an AI layer that actually helps. ERP MCP server, agents, Laravel, TypeScript, playable demos. Rouen, remote or hybrid."
+  },
+  "shell": {
+    "command": "portfolio --role \"full-stack product + AI\" --lang en",
+    "welcome": "Welcome to Maxime's portfolio",
+    "role": "Full-stack developer",
+    "pitch": "I build solid business software, and give it an AI layer that actually helps."
+  },
+  "tree": {
+    "title": "agent tree",
+    "experience": "experience",
+    "experienceHint": "SI2P, 5 years",
+    "method": "method",
+    "methodHint": "how I work",
+    "projects": "projects",
+    "projectsHint": "21 side projects",
+    "ai": "ai",
+    "aiHint": "agents & ML",
+    "lab": "lab",
+    "labHint": "playable demos"
+  },
+  "stats": {
+    "caption": "same developer · two playgrounds",
+    "period": "2021 → today",
+    "proTitle": "work · SI2P",
+    "proLine": "commits · {mr} · {repos} repos",
+    "persoTitle": "side · evenings",
+    "shared": "same stack on both sides",
+    "chartLabel": "Activity per year: work commits and side projects started",
+    "commitsUnit": "commits",
+    "projectsUnit": "projects"
+  },
+  "me": {
+    "name": "Maxime",
+    "status": "available",
+    "command": "/ask-my-resume",
+    "hint": "reads my background · answers with sources",
+    "questions": "questions"
+  },
+  "graph": {
+    "consult": "consults",
+    "experienceTitle": "Experience",
+    "demosTitle": "Lab · demos",
+    "demosHint": "playable in the browser",
+    "aiTitle": "AI · agents",
+    "idle": "waiting",
+    "searching": "searching my background…",
+    "projectsTitle": "Side projects"
+  },
+  "prompt": {
+    "label": "Your question",
+    "placeholder": "Ask about my background…",
+    "enter": "Enter",
+    "you": "you",
+    "question": "question",
+    "idle": "Idle…",
+    "reading": "Reading my background…",
+    "demoNote": "The chat is an AI assistant fed with my background: it can be wrong. Without an API connection it answers with samples marked \"sample\".",
+    "sample": "sample",
+    "rateLimited": "Easy: too many questions at once. Try again in a minute.",
+    "error": "The chat isn't answering right now. Try later or reach me through the links below.",
+    "source": "ai · claude"
+  },
+  "status": {
+    "theme": "theme",
+    "palette": "ctrl+k",
+    "soon": "soon",
+    "switchLang": "Français"
+  },
+  "palette": {
+    "label": "Command palette",
+    "placeholder": "Go to… (nyxara, experience, demos, contact)",
+    "empty": "No results",
+    "ask": "Ask a question",
+    "contact": "Contact"
+  },
+  "themes": {
+    "label": "Themes",
+    "console": "console",
+    "neural": "neural",
+    "lab": "lab"
+  },
+  "lab": {
+    "title": "lab",
+    "intro": "Side projects you can play in the browser. Each demo names its original project and what changed in the port.",
+    "back": "← home",
+    "all": "all demos",
+    "origin": "origin",
+    "repo": "source code",
+    "controls": "controls",
+    "loading": "Loading demo…",
+    "soon": "soon",
+    "open": "open"
+  },
+  "contact": {
+    "title": "contact",
+    "linkedin": "linkedin",
+    "github": "github",
+    "cv": "resume",
+    "chat": "write in the chat",
+    "external": "(new tab)"
+  },
+  "cv": {
+    "tab": "resume.md",
+    "command": "cat ./resume.md --lang en",
+    "summary": "summary",
+    "experience": "experience",
+    "projects": "projects",
+    "skills": "skills",
+    "education": "education",
+    "print": "Print / PDF",
+    "back": "← home",
+    "metaTitle": "Resume · Maxime Kock-Bouabid"
+  },
+  "neural": {
+    "hud": "network {sizes} · {steps} training steps · loss {loss} · {samples} samples",
+    "hint": "your pointer is the input · click the background: new point, and every color flips"
+  },
+  "method": {
+    "title": "how I work",
+    "lead": "four steps, each with its proof",
+    "proof": "proof"
+  }
+}

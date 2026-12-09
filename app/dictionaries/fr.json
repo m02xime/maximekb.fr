@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Maxime Kock-Bouabid · Développeur full-stack produit + IA",
+    "description": "Je conçois des logiciels métier solides et je leur donne une couche IA qui sert vraiment. Serveur MCP d'ERP, agents, Laravel, TypeScript, démos jouables. Rouen, remote ou hybride."
+  },
+  "shell": {
+    "command": "portfolio --role \"full-stack produit + IA\" --lang fr",
+    "welcome": "Bienvenue sur le portfolio de Maxime",
+    "role": "Développeur full-stack",
+    "pitch": "je conçois des logiciels métier solides, et je leur donne une couche IA qui sert vraiment."
+  },
+  "tree": {
+    "title": "agent tree",
+    "experience": "expérience",
+    "experienceHint": "SI2P, 5 ans",
+    "method": "méthode",
+    "methodHint": "comment je travaille",
+    "projects": "projets",
+    "projectsHint": "21 projets perso",
+    "ai": "ia",
+    "aiHint": "agents & ML",
+    "lab": "lab",
+    "labHint": "démos jouables"
+  },
+  "stats": {
+    "caption": "même développeur · deux terrains de jeu",
+    "period": "2021 → aujourd'hui",
+    "proTitle": "pro · SI2P",
+    "proLine": "commits · {mr} · {repos} dépôts",
+    "persoTitle": "perso · le soir",
+    "shared": "même stack des deux côtés",
+    "chartLabel": "Activité par année : commits pro et projets perso démarrés",
+    "commitsUnit": "commits",
+    "projectsUnit": "projets"
+  },
+  "me": {
+    "name": "Maxime",
+    "status": "disponible",
+    "command": "/parle-a-mon-cv",
+    "hint": "lit mon parcours · répond avec des sources",
+    "questions": "questions"
+  },
+  "graph": {
+    "consult": "consulte",
+    "experienceTitle": "Expérience",
+    "demosTitle": "Lab · démos",
+    "demosHint": "jouable dans le navigateur",
+    "aiTitle": "IA · agents",
+    "idle": "en attente",
+    "searching": "recherche dans le parcours…",
+    "projectsTitle": "Projets perso"
+  },
+  "prompt": {
+    "label": "Ta question",
+    "placeholder": "Pose une question sur mon parcours…",
+    "enter": "Entrée",
+    "you": "toi",
+    "question": "question",
+    "idle": "En veille…",
+    "reading": "Lecture du parcours…",
+    "demoNote": "Le chat est un assistant IA nourri de mon parcours : il peut se tromper. Sans connexion à l'API, il répond avec des exemples marqués « exemple ».",
+    "sample": "exemple",
+    "rateLimited": "Doucement : trop de questions d'un coup. Réessaie dans une minute.",
+    "error": "Le chat ne répond pas pour l'instant. Réessaie plus tard ou écris-moi via les liens en bas.",
+    "source": "ia · claude"
+  },
+  "status": {
+    "theme": "thème",
+    "palette": "ctrl+k",
+    "soon": "bientôt",
+    "switchLang": "English"
+  },
+  "palette": {
+    "label": "Palette de commandes",
+    "placeholder": "Aller à… (nyxara, expérience, démos, contact)",
+    "empty": "Aucun résultat",
+    "ask": "Poser une question",
+    "contact": "Contact"
+  },
+  "themes": {
+    "label": "Thèmes",
+    "console": "console",
+    "neural": "neural",
+    "lab": "lab"
+  },
+  "lab": {
+    "title": "lab",
+    "intro": "Des projets perso, rejouables dans le navigateur. Chaque démo indique le projet d'origine et ce qui a changé au portage.",
+    "back": "← accueil",
+    "all": "toutes les démos",
+    "origin": "origine",
+    "repo": "code source",
+    "controls": "commandes",
+    "loading": "Chargement de la démo…",
+    "soon": "bientôt",
+    "open": "ouvrir"
+  },
+  "contact": {
+    "title": "contact",
+    "linkedin": "linkedin",
+    "github": "github",
+    "cv": "cv",
+    "chat": "écrire via le chat",
+    "external": "(nouvel onglet)"
+  },
+  "cv": {
+    "tab": "cv.md",
+    "command": "cat ./cv.md --lang fr",
+    "summary": "en bref",
+    "experience": "expérience",
+    "projects": "projets",
+    "skills": "compétences",
+    "education": "formation",
+    "print": "Imprimer / PDF",
+    "back": "← accueil",
+    "metaTitle": "CV · Maxime Kock-Bouabid"
+  },
+  "neural": {
+    "hud": "réseau {sizes} · {steps} pas d'apprentissage · perte {loss} · {samples} exemples",
+    "hint": "le pointeur est l'entrée · clic sur le fond : nouveau point et toutes les couleurs s'inversent"
+  },
+  "method": {
+    "title": "ma façon de travailler",
+    "lead": "quatre temps, chacun avec sa preuve",
+    "proof": "preuve"
+  }
+}

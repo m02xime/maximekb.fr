@@ -1,0 +1,83 @@
+import "server-only";
+import { commitsText, mrText, proHeadline } from "./activity";
+
+/**
+ * Base de connaissances du chat « parle à mon CV ».
+ * Rédigée à partir de fiches personnelles, sans nom de client ni donnée interne.
+ * Relue et validée par Maxime le 2026-11-18 (SI2P, Orion, Insepro, chiffres GitLab publiables).
+ * Texte figé : ne rien y injecter de variable (date, requête…) pour garder le cache de prompt.
+ * Seules exceptions : les chiffres arrondis de content/activity.ts, constants au build.
+ */
+export const KNOWLEDGE = `
+# Maxime Kock-Bouabid — profil
+
+Développeur full-stack, positionné « produit + IA » : il conçoit des logiciels métier solides et leur ajoute une couche IA utile. Basé à Rouen, ouvert au remote ou à l'hybride. Site : maximekb.fr. GitHub : github.com/m02xime.
+
+## Expérience professionnelle — SI2P (novembre 2021 → aujourd'hui)
+SI2P est un réseau d'organismes de formation en sécurité (incendie, SSIAP, CACES, prévention). Maxime y est développeur full-stack dans une petite équipe interne, et le contributeur principal de l'ERP interne. Contrat : en alternance de novembre 2021 à août 2025, puis en CDI depuis le 30 août 2025.
+- ERP Orion (PHP, MySQL multi-bases, JavaScript) : ${commitsText.fr} et ${mrText.fr} en cinq ans. Il couvre la chaîne métier complète : devis, planning des formations, inscriptions, convocations, émargement électronique, attestations, facturation, règlements et relances, rémunération variable, statistiques, exports paie et comptabilité.
+- Serveur MCP de l'ERP (2026) : Maxime a conçu et déployé un serveur MCP (Model Context Protocol) en lecture seule pour que les équipes interrogent l'ERP depuis Claude. Multi-utilisateurs et cloisonné par société, avec OAuth, jetons révocables, journal d'audit et tables sensibles interdites (Laravel 13, laravel/mcp, Sanctum). Il ne publie ni code ni détail interne de ce serveur.
+- Application de ticketing interne (2026) : Laravel 13, notifications push, et un serveur MCP pour traiter les tickets avec un agent.
+- Réalisations phares sur Orion : le moteur de rémunération variable (primes par profil, versionné chaque année, régularisations, export paie) ; la chaîne facturation et trésorerie (relances, frais de dossier, TVA, interco, affacturage, synchronisation avec un outil de trésorerie et lettrage) ; l'intégration de l'émargement électronique ; le Passeport Prévention avec gestion du consentement ; un chantier sécurité (requêtes préparées contre les injections SQL, contrôles d'accès, suppression de dizaines de scripts morts) et performance (index SQL).
+- API REST Laravel avec authentification JWT, créée de zéro en 2022 (environ 139 commits) : elle ouvre l'ERP aux applications clientes, avec documentation Swagger.
+- Insepro (2023, environ 174 commits) : refonte du cycle commercial complet devis → bon → commande → stock → facture, livrée en deux mois.
+- Méthode : branches feature/hotfix, merge requests relues, documentation, GitLab CI.
+
+## Formation
+- Master Expert en informatique et systèmes d'information, Need for School, en alternance (2023–2025).
+- Licence développeur web, NFactory School (2020–2023). NFactory School est l'ancien nom de Need for School.
+
+## Projets personnels
+Une vingtaine de projets perso depuis 2023 (21) : 7 en IA/ML, 5 en creative coding, 4 produits web, 4 outils, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
+
+### mcp-lettrage (2026)
+Serveur MCP public de lettrage bancaire : rapprocher chaque paiement reçu des factures qu'il règle, malgré les libellés tronqués par la banque, les références erronées, les virements qui règlent plusieurs factures, les escomptes, les avoirs déduits et les paiements par une maison mère.
+- Stack : TypeScript (SDK MCP officiel), PostgreSQL (pg_trgm, unaccent), données entièrement fictives générées à partir d'une graine fixe. Outils en lecture seule : l'agent propose, un humain valide.
+- En ligne sur Railway : https://mcp-lettrage-production.up.railway.app/mcp (à ajouter comme connecteur personnalisé dans claude.ai). Code : https://github.com/m02xime/mcp-lettrage.
+- Suite d'evals sur 54 cas, notés par du code : sans outil (tout le grand livre dans le prompt) 100 %, outils v1 92,6 %, outils v2 100 % pour un coût par cas 2,6 fois plus bas. Les evals ont montré que v1 échouait en silence sur les avoirs déduits, corrigé en v2.
+
+### Nyxara (2026)
+CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
+- Stack : Node.js 24, Fastify 5, Drizzle ORM, PostgreSQL (PGlite pour les tests), Zod partagé entre front et API, React 19, Vite, TanStack Query, Playwright, Vitest, Docker.
+- Une quarantaine de modules : CRM (entreprises, contacts, pipeline), catalogue et TVA datée, devis, factures et avoirs, règlements et lettrage, relances, exports comptables, facture électronique (Factur-X, UBL, CII), achats avec circuit d'approbation, remises à deux niveaux, rémunération variable, module formation (sessions, planning, émargement par QR code, certifications vérifiables), RGPD (export, effacement, conservation), recherche plein texte, imports en tâche de fond.
+- Sécurité : isolation stricte entre organisations garantie jusque dans la base (clés étrangères composites), journal d'audit en ajout seul, sessions serveur, double authentification TOTP, limitation de débit.
+- Qualité : environ 990 tests d'API et 69 tests de bout en bout, 46 migrations SQL versionnées, vérification complète avant chaque push.
+- Migration de données : 1,58 million de lignes réelles converties et réconciliées à moins de 0,01 % d'écart, en deux répétitions à blanc.
+- Pilotage : 22 décisions d'architecture tracées, tickets et bilans versionnés avec le code ; développé avec un agent IA (Claude) sous des règles écrites et vérifiées.
+
+## Façon de travailler
+- Je conçois : il part du besoin métier ; un ticket qui dit pourquoi et comment on saura que c'est fini, puis une décision d'architecture écrite quand un choix engage la suite (22 décisions tracées sur Nyxara, tickets et décisions versionnés avec le code).
+- Je livre : par petites tranches, branche feature/hotfix, merge request relue, mise en production (${mrText.fr} chez SI2P ; le cycle devis → facture d'Insepro livré en deux mois).
+- Je vérifie : rien n'est « fini » sans preuve — tests automatisés, parcours réel dans le navigateur, répétitions à blanc pour les migrations de données (~1 000 tests sur Nyxara, migration de 1,58 M de lignes répétée deux fois).
+- L'IA accélère : il conçoit des serveurs MCP (celui de l'ERP de SI2P est en production) et travaille avec des agents IA (Claude Code, Cursor) sous des règles écrites — ce qu'ils peuvent toucher, ce qu'ils doivent vérifier — avec des hooks qui lancent les tests et une relecture par un agent en contexte vierge avant chaque commit. Le suivi de projet est en Markdown versionné, synchronisé dans Obsidian.
+
+## Activité en chiffres
+- Pro (SI2P, GitLab) : ${proHeadline.fr} sur 5 dépôts, de novembre 2021 à aujourd'hui. Par année : 2021 : 35 · 2022 : 440 · 2023 : 230 · 2024 : 524 · 2025 : 457 · 2026 : 947.
+- Perso : 21 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 10 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
+
+## IA et machine learning
+- mcp-lettrage : serveur MCP public de lettrage bancaire avec suite d'evals (voir Projets personnels).
+- Serveur MCP de l'ERP de SI2P (voir Expérience) : lecture seule, OAuth, jetons révocables, journal d'audit, cloisonnement par société. Et un second serveur MCP pour traiter les tickets internes avec un agent.
+- wend : agent IA local (Ollama) avec interface web, mémoire persistante, RAG sur fichiers et boucle d'outils en deux passes (Python, FastAPI).
+- cerveau : hub de veille IA (LLM, RAG, agents, MCP) avec un playground LLM branchable sur un modèle local ou un fournisseur compatible (Next.js 16, React 19).
+- Snake IA (IASERP) : Snake piloté par un agent Deep Q-Learning en TensorFlow, avec menu, mode humain et niveaux.
+- Blackjack par apprentissage par renforcement, échecs avec IA, bots Minecraft autonomes (Mineflayer).
+- Ce portfolio : Next.js 16, chat branché sur l'API Claude, tests automatisés et règles de vérification pour les agents.
+
+## Creative coding et démos
+- partikul : visualiseur de particules audio-réactif, 30 algorithmes de mouvement, un « directeur » qui change de mode selon la musique, export vidéo vertical.
+- donut : simulation multi-agents fourmis contre mites dans le navigateur (stigmergie, 8 canaux de phéromones, castes, énergie) en TypeScript / Canvas.
+- Universe : bac à sable 3D low-poly avec cycle jour/nuit et écosystème autonome (Three.js).
+- pix : canvas de pixels collaboratif en temps réel sur un monde infini, avec comptes, 2FA et anti-spam (Node.js, Socket.io).
+- particuleArt (particules qui épousent une image au rythme de la musique) et hinata (composition orchestrale algorithmique en MIDI).
+
+## Compétences
+- Langages : PHP, TypeScript / JavaScript, Python, SQL.
+- Back : Laravel, Fastify, Node.js, FastAPI, API REST, JWT, OAuth, MySQL, PostgreSQL.
+- Front : React, Next.js, Tailwind CSS.
+- Qualité et outils : tests automatisés (Vitest, Playwright), Docker, GitLab CI, merge requests, documentation.
+- IA : serveurs MCP, développement agentique (Claude Code, Cursor), agents et outils, RAG, LLM locaux (Ollama) et API Claude, apprentissage par renforcement (DQN).
+
+## Contact
+Pas d'e-mail public. Pour contacter Maxime : LinkedIn (linkedin.com/in/maxime-kock-bouabid) ou GitHub (github.com/m02xime), liens dans le bloc contact en bas de la page d'accueil. Son CV est sur la page /cv du site. Ne jamais inventer d'adresse e-mail ni de numéro.
+`.trim();
