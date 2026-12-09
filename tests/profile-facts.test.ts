@@ -1,13 +1,16 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { headline, mrText, commitsText, pro, proTotal } from "@/content/activity";
+import { headline, mrText, commitsText, personal, pro, proTotal } from "@/content/activity";
 import { cv } from "@/content/cv";
 import { experience, method, projects } from "@/content/profile";
 
 /** Textes publiés : contenu, dictionnaires et base du chat (lus en texte brut). */
 const FILES = ["content/profile.ts", "content/cv.ts", "content/knowledge.ts", "content/activity.ts", "app/dictionaries/fr.json", "app/dictionaries/en.json"];
 const source = FILES.map((f) => readFileSync(join(process.cwd(), f), "utf8")).join("\n");
+/** Une fiche « ### nom » de la base du chat, jusqu'à la fiche suivante. */
+const knowledgeSection = (name: string) =>
+  readFileSync(join(process.cwd(), "content/knowledge.ts"), "utf8").split(`### ${name} `)[1]!.split("\n### ")[0]!;
 
 describe("faits du profil (T-019)", () => {
   it("les chiffres arrondis ne dépassent jamais les chiffres GitLab", () => {
@@ -58,7 +61,37 @@ describe("faits du profil (T-019)", () => {
       expect(p.what[l]).not.toMatch(/orion|si2p/i);
     }
     expect(projects.items[0]!.name).toBe("mcp-lettrage");
-    const block = readFileSync(join(process.cwd(), "content/knowledge.ts"), "utf8").split("### mcp-lettrage")[1]!.split("### Nyxara")[0]!;
+    expect(knowledgeSection("mcp-lettrage")).not.toMatch(/orion|si2p/i);
+  });
+
+  it("mcp-lettrage hébergé sur Vercel + Neon, plus aucune mention de Railway (T-021)", () => {
+    expect(source).not.toMatch(/railway/i);
+    expect(knowledgeSection("mcp-lettrage")).toContain("https://mcp-lettrage.vercel.app/mcp");
+    expect(cv.projects[0]!.what.fr).toMatch(/Vercel.*Neon/);
+    expect(cv.projects[0]!.what.en).toMatch(/Vercel.*Neon/);
+  });
+
+  it("mcp-evals juste après mcp-lettrage, avec ses liens et chiffres, sans nom d'employeur (T-021)", () => {
+    const p = cv.projects[1]!;
+    expect(p.name).toBe("mcp-evals");
+    expect("url" in p && p.url).toBe("https://github.com/m02xime/mcp-evals");
+    for (const l of ["fr", "en"] as const) {
+      expect(p.what[l]).toMatch(/npm/);
+      expect(p.what[l]).not.toContain("@"); // le CV ne publie aucun « @ » (e2e contact.spec)
+      expect(p.what[l]).toMatch(/86[.,]4/);
+      expect(p.what[l]).toMatch(/99[.,]4/);
+      expect(p.what[l]).not.toMatch(/orion|si2p/i);
+    }
+    expect(projects.items[1]!.name).toBe("mcp-evals");
+    const block = knowledgeSection("mcp-evals");
+    expect(block).toContain("https://github.com/m02xime/mcp-evals");
+    expect(block).toContain("https://www.npmjs.com/package/@m02xime/mcp-evals");
     expect(block).not.toMatch(/orion|si2p/i);
+  });
+
+  it("compteurs de projets perso cohérents avec la liste", () => {
+    expect(projects.count).toBe(personal.length);
+    expect(source).toContain(`${personal.length} projets perso`);
+    expect(source).toContain(`${personal.length} side projects`);
   });
 });

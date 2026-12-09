@@ -76,15 +76,16 @@ export const cv = {
       name: "mcp-lettrage",
       url: "https://github.com/m02xime/mcp-lettrage",
       what: {
-        fr: "Serveur MCP public de lettrage bancaire (rapprocher paiements et factures) : TypeScript, PostgreSQL, hébergé sur Railway, données fictives. Evals sur 54 cas : sans outil 100 %, outils v1 92,6 %, outils v2 100 % pour un coût par cas 2,6× plus bas.",
-        en: "Public MCP server for bank reconciliation (matching payments to invoices): TypeScript, PostgreSQL, hosted on Railway, synthetic data. Evals on 54 cases: no tools 100%, tools v1 92.6%, tools v2 100% at a 2.6× lower cost per case.",
+        fr: "Serveur MCP public de lettrage bancaire (TypeScript, PostgreSQL, Vercel + Neon, données fictives). Evals sur 54 cas : sans outil 100 %, v1 92,6 %, v2 100 % à un coût par cas 2,6× plus bas.",
+        en: "Public MCP server for bank reconciliation (TypeScript, PostgreSQL, Vercel + Neon, synthetic data). Evals on 54 cases: no tools 100%, v1 92.6%, v2 100% at a 2.6× lower cost per case.",
       } satisfies T,
     },
     {
-      name: "wend · cerveau",
+      name: "mcp-evals",
+      url: "https://github.com/m02xime/mcp-evals",
       what: {
-        fr: "Agent IA local avec RAG et boucle d'outils (FastAPI, Ollama) ; hub de veille IA avec playground LLM (Next.js).",
-        en: "Local AI agent with RAG and a tool loop (FastAPI, Ollama); AI watch hub with an LLM playground (Next.js).",
+        fr: "Outil open source (CLI, paquet npm) qui mesure si un serveur MCP améliore vraiment un agent : réussite, coût, latence, variance. Sur mcp-lettrage (Haiku) : v1 86,4 %, v2 99,4 %.",
+        en: "Open-source tool (CLI, npm package) that measures whether an MCP server really improves an agent: pass rate, cost, latency, variance. On mcp-lettrage (Haiku): v1 86.4%, v2 99.4%.",
       } satisfies T,
     },
     {
@@ -106,13 +107,6 @@ export const cv = {
       what: {
         fr: "Visuels audio-réactifs, simulation de fourmis, monde 3D low-poly, IA d'échecs et Snake par renforcement — six sont jouables sur ce site.",
         en: "Audio-reactive visuals, an ant simulation, a low-poly 3D world, a chess AI and a reinforcement-learning Snake — six are playable on this site.",
-      } satisfies T,
-    },
-    {
-      name: "maximekb.fr",
-      what: {
-        fr: "Ce portfolio : Next.js 16, chat sur l'API Claude, trois thèmes dont un vrai réseau de neurones, tests unitaires et de bout en bout.",
-        en: "This portfolio: Next.js 16, Claude API chat, three themes including a real neural network, unit and end-to-end tests.",
       } satisfies T,
     },
   ],
