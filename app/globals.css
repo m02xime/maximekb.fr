@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ───── Thèmes : tokens uniquement, aucun composant ne porte de couleur en dur. ─────
+   Les noms d'accents (coral, violet, blue, green) sont des rôles : produit, IA, expérience, lab.
+   Chaque thème leur donne sa propre teinte. */
+
+/* Console : terminal d'agents, sombre, monospace, titre pixel. */
+:root,
+[data-theme="console"] {
+  color-scheme: dark;
+  --bg: #08080a;
+  --window: #0f0f12;
+  --titlebar: #0a0a0c;
+  --panel: #131317;
+  --panel-2: #17171c;
+  --line: #2a2a31;
+  --line-2: #3a3a44;
+  --ink: #eceae6;
+  --muted: #9a9aa5;
+  --dim: #7f7f8b;
+  --coral: #e07a5f;
+  --coral-deep: #7a3424;
+  --violet: #a98bf5;
+  --on-violet: #120d22;
+  --blue: #5b9bea;
+  --green: #4cc38a;
+  --err: #ef6b6b;
+  --hover: #22222a;
+  --track: #1d1d23;
+  --radius: 7px;
+  --scrim: rgb(0 0 0 / 0.55);
+  --window-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  --window-bg: var(--window);
+  --window-blur: none;
+  --font-body: var(--font-mono);
+  --font-title: var(--font-pixel);
+  --title-weight: 700;
+  --title-style: normal;
+  --title-tracking: 0.02em;
+  --title-leading: 0.86;
+  --title-transform: uppercase;
+  --title-shadow: 2px 2px 0 var(--window), 4px 4px 0 var(--coral-deep), 5px 5px 0 var(--coral-deep), 6px 6px 0 var(--window);
+  --page-pattern: none;
+}
+
+/* Neural : réseau de neurones vivant, verre dépoli, serif éditorial, accents bioluminescents. */
+[data-theme="neural"] {
+  color-scheme: dark;
+  --bg: #07060f;
+  --window: #0d0b1c;
+  --titlebar: rgb(13 11 28 / 0.6);
+  --panel: rgb(22 18 46 / 0.72);
+  --panel-2: rgb(32 26 66 / 0.85);
+  --line: rgb(157 140 255 / 0.18);
+  --line-2: rgb(157 140 255 / 0.3);
+  --ink: #f1eefc;
+  --muted: #b3acd6;
+  --dim: #8f88b6;
+  --coral: #ff7ab6;
+  --coral-deep: #6b1d47;
+  --violet: #a99bff;
+  --on-violet: #100b2b;
+  --blue: #5ce1e6;
+  --green: #7cf2b0;
+  --err: #ff7a8a;
+  --hover: rgb(169 155 255 / 0.14);
+  --track: rgb(169 155 255 / 0.12);
+  --radius: 12px;
+  --scrim: rgb(4 3 12 / 0.6);
+  --window-shadow: 0 40px 120px -40px rgb(92 225 230 / 0.25), 0 0 0 1px rgb(169 155 255 / 0.08);
+  --window-bg: rgb(13 11 28 / 0.62);
+  --window-blur: blur(14px) saturate(140%);
+  --font-body: var(--font-inter);
+  --font-title: var(--font-serif);
+  --title-weight: 400;
+  --title-style: italic;
+  --title-tracking: -0.01em;
+  --title-leading: 0.9;
+  --title-transform: none;
+  --title-shadow: 0 0 32px rgb(255 122 182 / 0.35);
+  --page-pattern: none;
+}
+
+/* Lab : laboratoire de recherche clair, papier millimétré, grotesque précise. */
+[data-theme="lab"] {
+  color-scheme: light;
+  --bg: #f3f3ee;
+  --window: #ffffff;
+  --titlebar: #f7f7f3;
+  --panel: #ffffff;
+  --panel-2: #f9f9f5;
+  --line: #dcddd5;
+  --line-2: #c4c6bc;
+  --ink: #15171c;
+  --muted: #545862;
+  --dim: #686c75;
+  --coral: #c2410c;
+  --coral-deep: #fbd5c3;
+  --violet: #6741d9;
+  --on-violet: #ffffff;
+  --blue: #1d5fbf;
+  --green: #137a4b;
+  --err: #c0262d;
+  --hover: #efefe9;
+  --track: #e6e7e0;
+  --radius: 4px;
+  --scrim: rgb(21 23 28 / 0.35);
+  --window-shadow: 0 1px 0 rgb(21 23 28 / 0.04), 0 24px 60px -36px rgb(21 23 28 / 0.35);
+  --window-bg: var(--window);
+  --window-blur: none;
+  --font-body: var(--font-inter);
+  --font-title: var(--font-grotesk);
+  --title-weight: 600;
+  --title-style: normal;
+  --title-tracking: -0.045em;
+  --title-leading: 0.88;
+  --title-transform: none;
+  --title-shadow: none;
+  --page-pattern:
+    linear-gradient(rgb(21 23 28 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(21 23 28 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+/* Piles de polices (variables next/font posées sur <html>), communes à tous les thèmes. */
+:root {
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-pixel: var(--font-silkscreen), var(--font-jetbrains), monospace;
+  --font-inter: var(--font-inter-face), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-serif: var(--font-serif-face), "Iowan Old Style", Georgia, serif;
+  --font-grotesk: var(--font-grotesk-face), var(--font-inter-face), ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+/* Place de la barre de défilement toujours réservée : pas d'oscillation de largeur quand la hauteur change. */
+html { scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page-pattern), var(--bg);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+  transition: background-color 0.3s, color 0.3s;
+}
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.num { font-variant-numeric: tabular-nums; }
+/* Fond du thème Neural (vrai réseau qui apprend) : derrière la fenêtre, ne capte aucun clic (le clic sur le fond est lu sur <body>). */
+.neural-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.neural-backdrop canvas { display: block; width: 100%; height: 100%; }
+.neural-hud { position: absolute; left: 16px; bottom: 12px; margin: 0; display: grid; gap: 2px; font-family: var(--font-mono); font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.neural-hint { color: var(--muted); }
+body > :not(.neural-backdrop) { position: relative; z-index: 1; }
+/* Champs natifs : suivent le thème (la liste déroulante des <select> aussi, y compris en sombre). */
+select, input, textarea, button { color-scheme: inherit; }
+select {
+  appearance: none;
+  /* Chevron dessiné avec la couleur du thème (deux dégradés en V), sans image à couleur fixe. */
+  background-color: var(--panel);
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  padding: 3px 26px 3px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+select:hover { border-color: var(--c, var(--coral)); }
+option, optgroup { background-color: var(--window); color: var(--ink); }
+/* Éléments « machine » : toujours en monospace, quel que soit le thème. */
+.mono, kbd, code { font-family: var(--font-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
