@@ -62,6 +62,7 @@ export const personal: { name: string; year: number; cat: Category }[] = [
   { name: "donut", year: 2026, cat: "creative" },
   { name: "Nyxara", year: 2026, cat: "product" },
   { name: "mcp-lettrage", year: 2026, cat: "ai" },
+  { name: "mcp-evals", year: 2026, cat: "ai" },
 ];
 
 export const categoryLabel: Record<Category, T> = {

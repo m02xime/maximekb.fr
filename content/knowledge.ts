@@ -28,13 +28,19 @@ SI2P est un réseau d'organismes de formation en sécurité (incendie, SSIAP, CA
 - Licence développeur web, NFactory School (2020–2023). NFactory School est l'ancien nom de Need for School.
 
 ## Projets personnels
-Une vingtaine de projets perso depuis 2023 (21) : 7 en IA/ML, 5 en creative coding, 4 produits web, 4 outils, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
+Une vingtaine de projets perso depuis 2023 (22) : 8 en IA/ML, 5 en creative coding, 4 produits web, 4 outils, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
 
 ### mcp-lettrage (2026)
 Serveur MCP public de lettrage bancaire : rapprocher chaque paiement reçu des factures qu'il règle, malgré les libellés tronqués par la banque, les références erronées, les virements qui règlent plusieurs factures, les escomptes, les avoirs déduits et les paiements par une maison mère.
 - Stack : TypeScript (SDK MCP officiel), PostgreSQL (pg_trgm, unaccent), données entièrement fictives générées à partir d'une graine fixe. Outils en lecture seule : l'agent propose, un humain valide.
-- En ligne sur Railway : https://mcp-lettrage-production.up.railway.app/mcp (à ajouter comme connecteur personnalisé dans claude.ai). Code : https://github.com/m02xime/mcp-lettrage.
-- Suite d'evals sur 54 cas, notés par du code : sans outil (tout le grand livre dans le prompt) 100 %, outils v1 92,6 %, outils v2 100 % pour un coût par cas 2,6 fois plus bas. Les evals ont montré que v1 échouait en silence sur les avoirs déduits, corrigé en v2.
+- En ligne sur Vercel, avec une base PostgreSQL Neon : https://mcp-lettrage.vercel.app/mcp (à ajouter comme connecteur personnalisé dans claude.ai). Code : https://github.com/m02xime/mcp-lettrage.
+- Suite d'evals sur 54 cas, notés par du code : sans outil (tout le grand livre dans le prompt) 100 %, outils v1 92,6 %, outils v2 100 % pour un coût par cas 2,6 fois plus bas. Les evals ont montré que v1 échouait en silence sur les avoirs déduits, corrigé en v2. Ce banc d'essai est devenu un outil à part entière : mcp-evals.
+
+### mcp-evals (2026)
+Outil open source en TypeScript (CLI et paquet npm @m02xime/mcp-evals) qui mesure si un serveur MCP améliore vraiment un agent : les mêmes cas sont joués sans outil et avec un ou plusieurs serveurs MCP (stdio ou HTTP), sur plusieurs passes par cas.
+- Notation en code (assertions sur la réponse et sur les appels d'outils) et LLM juge optionnel pour ce que le code ne peut pas vérifier. Mesures : taux de réussite, coût, latence et variance entre passes, dans un rapport Markdown qui compare chaque configuration à la référence, cas par cas.
+- Exemple : sur les 54 cas de mcp-lettrage, contre le serveur hébergé, avec Claude Haiku : outils v1 86,4 %, outils v2 99,4 %. Il a aussi détecté qu'une limite de débit du serveur hébergé simulait une régression (v2 tombée à 86 %) : l'outil compte désormais les erreurs d'outil et avertit en tête du rapport quand elles peuvent venir de l'infrastructure.
+- Paquet npm : https://www.npmjs.com/package/@m02xime/mcp-evals. Code : https://github.com/m02xime/mcp-evals.
 
 ### Nyxara (2026)
 CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
@@ -53,10 +59,11 @@ CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
 
 ## Activité en chiffres
 - Pro (SI2P, GitLab) : ${proHeadline.fr} sur 5 dépôts, de novembre 2021 à aujourd'hui. Par année : 2021 : 35 · 2022 : 440 · 2023 : 230 · 2024 : 524 · 2025 : 457 · 2026 : 947.
-- Perso : 21 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 10 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
+- Perso : 22 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 11 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
 
 ## IA et machine learning
 - mcp-lettrage : serveur MCP public de lettrage bancaire avec suite d'evals (voir Projets personnels).
+- mcp-evals : outil open source qui mesure si un serveur MCP améliore vraiment un agent (voir Projets personnels).
 - Serveur MCP de l'ERP de SI2P (voir Expérience) : lecture seule, OAuth, jetons révocables, journal d'audit, cloisonnement par société. Et un second serveur MCP pour traiter les tickets internes avec un agent.
 - wend : agent IA local (Ollama) avec interface web, mémoire persistante, RAG sur fichiers et boucle d'outils en deux passes (Python, FastAPI).
 - cerveau : hub de veille IA (LLM, RAG, agents, MCP) avec un playground LLM branchable sur un modèle local ou un fournisseur compatible (Next.js 16, React 19).
