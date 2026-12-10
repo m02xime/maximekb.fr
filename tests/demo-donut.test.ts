@@ -74,7 +74,8 @@ describe("donut : grille de phéromones", () => {
       ),
       { numRuns: 60 },
     );
-  });
+    // ~3 s seul, ~5 s quand tous les fichiers de test tournent en parallèle : au-delà du délai par défaut de Vitest (5 s).
+  }, 20_000);
 
   it("ne crée pas de matière : la masse totale décroît à chaque pas", () => {
     const g = new PheromoneGrid(200, 200, 10);

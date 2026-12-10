@@ -28,7 +28,7 @@ SI2P est un réseau d'organismes de formation en sécurité (incendie, SSIAP, CA
 - Licence développeur web, NFactory School (2020–2023). NFactory School est l'ancien nom de Need for School.
 
 ## Projets personnels
-Une vingtaine de projets perso depuis 2023 (22) : 8 en IA/ML, 5 en creative coding, 4 produits web, 4 outils, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
+Une vingtaine de projets perso depuis 2023 (23) : 8 en IA/ML, 5 en creative coding, 5 outils, 4 produits web, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
 
 ### mcp-lettrage (2026)
 Serveur MCP public de lettrage bancaire : rapprocher chaque paiement reçu des factures qu'il règle, malgré les libellés tronqués par la banque, les références erronées, les virements qui règlent plusieurs factures, les escomptes, les avoirs déduits et les paiements par une maison mère.
@@ -41,6 +41,13 @@ Outil open source en TypeScript (CLI et paquet npm @m02xime/mcp-evals) qui mesur
 - Notation en code (assertions sur la réponse et sur les appels d'outils) et LLM juge optionnel pour ce que le code ne peut pas vérifier. Mesures : taux de réussite, coût, latence et variance entre passes, dans un rapport Markdown qui compare chaque configuration à la référence, cas par cas.
 - Exemple : sur les 54 cas de mcp-lettrage, contre le serveur hébergé, avec Claude Haiku : outils v1 86,4 %, outils v2 99,4 %. Il a aussi détecté qu'une limite de débit du serveur hébergé simulait une régression (v2 tombée à 86 %) : l'outil compte désormais les erreurs d'outil et avertit en tête du rapport quand elles peuvent venir de l'infrastructure.
 - Paquet npm : https://www.npmjs.com/package/@m02xime/mcp-evals. Code : https://github.com/m02xime/mcp-evals.
+
+### chesstrain (2026)
+Échiquier d'analyse d'échecs qui tourne entièrement dans le navigateur, avec Stockfish 19 compilé en WebAssembly. JavaScript en modules ES, sans framework, sans bundler ni dépendance (environ 5 500 lignes). Licence GPL-3.0.
+- Revue de partie : chaque coup est classé (de « brillant » à « gaffe ») selon la probabilité de gain qu'il fait perdre, la méthode de lichess, avec la précision de chaque joueur et un graphique d'évaluation. Explications en clair : « perd la dame après Fxf7+ », « permet un mat en 2 ».
+- Bibliothèque des parties dans le navigateur (IndexedDB) avec statistiques : précision, erreurs par phase de jeu, ouvertures. Import des dernières parties depuis lichess ou chess.com.
+- Entraînement : chaque erreur devient un exercice, revu en répétition espacée (boîtes de Leitner). Partie contre Stockfish depuis n'importe quelle position, et « devine le coup ».
+- Export PGN, FEN, image PNG et GIF animé. Code : https://github.com/m02xime/chesstrain.
 
 ### Nyxara (2026)
 CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
@@ -59,7 +66,7 @@ CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
 
 ## Activité en chiffres
 - Pro (SI2P, GitLab) : ${proHeadline.fr} sur 5 dépôts, de novembre 2021 à aujourd'hui. Par année : 2021 : 35 · 2022 : 440 · 2023 : 230 · 2024 : 524 · 2025 : 457 · 2026 : 947.
-- Perso : 22 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 11 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
+- Perso : 23 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 12 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
 
 ## IA et machine learning
 - mcp-lettrage : serveur MCP public de lettrage bancaire avec suite d'evals (voir Projets personnels).

@@ -89,10 +89,11 @@ export const cv = {
       } satisfies T,
     },
     {
-      name: "pix",
+      name: "chesstrain",
+      url: "https://github.com/m02xime/chesstrain",
       what: {
-        fr: "Canvas de pixels collaboratif en temps réel sur un monde infini, avec comptes, double authentification et anti-spam (Node.js, Socket.io).",
-        en: "Real-time collaborative pixel canvas on an infinite world, with accounts, two-factor auth and anti-spam (Node.js, Socket.io).",
+        fr: "Échiquier d'analyse avec Stockfish 19 (WebAssembly), tout dans le navigateur : revue de partie avec explications en clair, exercices tirés de ses erreurs en répétition espacée.",
+        en: "Chess analysis board with Stockfish 19 (WebAssembly), all in the browser: game review with plain-language explanations, exercises from your own mistakes with spaced repetition.",
       } satisfies T,
     },
     {
