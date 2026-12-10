@@ -89,6 +89,21 @@ describe("faits du profil (T-019)", () => {
     expect(block).not.toMatch(/orion|si2p/i);
   });
 
+  it("chesstrain juste après mcp-evals, avec son lien, sans nom d'employeur (T-022)", () => {
+    const p = cv.projects[2]!;
+    expect(p.name).toBe("chesstrain");
+    expect("url" in p && p.url).toBe("https://github.com/m02xime/chesstrain");
+    for (const l of ["fr", "en"] as const) {
+      expect(p.what[l]).toContain("Stockfish 19");
+      expect(p.what[l]).not.toMatch(/orion|si2p|@/i);
+    }
+    expect(projects.items[2]!.name).toBe("chesstrain");
+    const block = knowledgeSection("chesstrain");
+    expect(block).toContain("https://github.com/m02xime/chesstrain");
+    expect(block).toContain("GPL-3.0");
+    expect(block).not.toMatch(/orion|si2p/i);
+  });
+
   it("compteurs de projets perso cohérents avec la liste", () => {
     expect(projects.count).toBe(personal.length);
     expect(source).toContain(`${personal.length} projets perso`);
