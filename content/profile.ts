@@ -8,10 +8,11 @@ export type Accent = "coral" | "blue" | "violet" | "green";
 
 /** Projets perso : Nyxara en fait partie, sans être l'atout principal. */
 export const projects = {
-  count: 23,
+  count: 24,
   items: [
     { name: "mcp-lettrage", what: { fr: "serveur MCP + evals", en: "MCP server + evals" } },
     { name: "mcp-evals", what: { fr: "evals de serveurs MCP", en: "MCP server evals" } },
+    { name: "fr-pseudonymizer", what: { fr: "pseudonymisation RGPD + Claude", en: "GDPR pseudonymization + Claude" } },
     { name: "chesstrain", what: { fr: "analyse d'échecs Stockfish", en: "Stockfish chess analysis" } },
     { name: "wend", what: { fr: "agent local + RAG", en: "local agent + RAG" } },
     { name: "pix", what: { fr: "canvas temps réel", en: "real-time canvas" } },

@@ -89,7 +89,17 @@ describe("faits du profil (T-019)", () => {
     expect(block).not.toMatch(/orion|si2p/i);
   });
 
-  it("chesstrain juste après mcp-evals, avec son lien, sans nom d'employeur (T-022)", () => {
+  it("fr-pseudonymizer après mcp-evals sur l'accueil et dans le chat, pas sur le CV, sans nom d'employeur (T-023)", () => {
+    // Pas sur le CV imprimé, pour qu'il tienne sur 2 pages (décision de Maxime).
+    expect(cv.projects.map((p) => p.name)).not.toContain("fr-pseudonymizer");
+    expect(projects.items[2]!.name).toBe("fr-pseudonymizer");
+    const block = knowledgeSection("fr-pseudonymizer");
+    expect(block).toContain("https://github.com/m02xime/fr-pseudonymizer");
+    for (const n of ["45,1 %", "96,5 %", "98,6 %", "0,997", "6,79 $"]) expect(block).toContain(n);
+    expect(block).not.toMatch(/orion|si2p/i);
+  });
+
+  it("chesstrain après mcp-evals (CV) et fr-pseudonymizer (accueil), avec son lien, sans nom d'employeur (T-022)", () => {
     const p = cv.projects[2]!;
     expect(p.name).toBe("chesstrain");
     expect("url" in p && p.url).toBe("https://github.com/m02xime/chesstrain");
@@ -97,7 +107,7 @@ describe("faits du profil (T-019)", () => {
       expect(p.what[l]).toContain("Stockfish 19");
       expect(p.what[l]).not.toMatch(/orion|si2p|@/i);
     }
-    expect(projects.items[2]!.name).toBe("chesstrain");
+    expect(projects.items[3]!.name).toBe("chesstrain");
     const block = knowledgeSection("chesstrain");
     expect(block).toContain("https://github.com/m02xime/chesstrain");
     expect(block).toContain("GPL-3.0");
