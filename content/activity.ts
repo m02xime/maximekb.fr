@@ -65,6 +65,7 @@ export const personal: { name: string; year: number; cat: Category }[] = [
   { name: "mcp-evals", year: 2026, cat: "ai" },
   { name: "chesstrain", year: 2026, cat: "tool" },
   { name: "fr-pseudonymizer", year: 2026, cat: "ai" },
+  { name: "laravel-mcp-list-changed", year: 2026, cat: "ai" },
 ];
 
 export const categoryLabel: Record<Category, T> = {

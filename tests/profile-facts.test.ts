@@ -99,6 +99,16 @@ describe("faits du profil (T-019)", () => {
     expect(block).not.toMatch(/orion|si2p/i);
   });
 
+  it("laravel-mcp-list-changed après fr-pseudonymizer sur l'accueil et dans le chat, pas sur le CV (T-024)", () => {
+    expect(projects.items[3]!.name).toBe("laravel-mcp-list-changed");
+    expect(cv.projects.map((p) => p.name)).not.toContain("laravel-mcp-list-changed");
+    const block = knowledgeSection("laravel-mcp-list-changed");
+    expect(block).toContain("https://github.com/m02xime/laravel-mcp-list-changed");
+    expect(block).toContain("https://packagist.org/packages/m02xime/laravel-mcp-list-changed");
+    expect(block).toContain("#436");
+    expect(block).not.toMatch(/orion|si2p/i);
+  });
+
   it("chesstrain après mcp-evals (CV) et fr-pseudonymizer (accueil), avec son lien, sans nom d'employeur (T-022)", () => {
     const p = cv.projects[2]!;
     expect(p.name).toBe("chesstrain");
@@ -107,7 +117,7 @@ describe("faits du profil (T-019)", () => {
       expect(p.what[l]).toContain("Stockfish 19");
       expect(p.what[l]).not.toMatch(/orion|si2p|@/i);
     }
-    expect(projects.items[3]!.name).toBe("chesstrain");
+    expect(projects.items[4]!.name).toBe("chesstrain");
     const block = knowledgeSection("chesstrain");
     expect(block).toContain("https://github.com/m02xime/chesstrain");
     expect(block).toContain("GPL-3.0");

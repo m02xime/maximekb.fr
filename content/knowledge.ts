@@ -28,7 +28,7 @@ SI2P est un réseau d'organismes de formation en sécurité (incendie, SSIAP, CA
 - Licence développeur web, NFactory School (2020–2023). NFactory School est l'ancien nom de Need for School.
 
 ## Projets personnels
-Une vingtaine de projets perso depuis 2023 (24) : 9 en IA/ML, 5 en creative coding, 5 outils, 4 produits web, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
+Une vingtaine de projets perso depuis 2023 (25) : 10 en IA/ML, 5 en creative coding, 5 outils, 4 produits web, 1 jeu. Aucun n'est « le » projet phare : l'atout principal de Maxime reste son expérience en production chez SI2P et sa façon de travailler. Nyxara est le plus gros d'entre eux.
 
 ### mcp-lettrage (2026)
 Serveur MCP public de lettrage bancaire : rapprocher chaque paiement reçu des factures qu'il règle, malgré les libellés tronqués par la banque, les références erronées, les virements qui règlent plusieurs factures, les escomptes, les avoirs déduits et les paiements par une maison mère.
@@ -49,6 +49,15 @@ Pseudonymisation RGPD de textes français en Python, avant d'envoyer un ticket, 
 - Stack : Python 3.12, uv, mypy strict, ruff, pytest (34 tests), CLI Typer, API FastAPI, GitHub Actions.
 - Evals reproductibles sur 150 documents synthétiques (778 entités), modèles en effort « low » : règles seules 45,1 % des entités masquées et 5,3 % de documents sans fuite ; Haiku 5.5 96,5 % / 85,3 % (0,20 $ pour 1 000 documents) ; Sonnet 5.5 98,6 % / 92,7 % (4,04 $) ; Opus 5.5 100 % / 100 %, F1 0,997 (8,10 $) ; hybride Opus 100 % / 100 % pour 6,79 $, environ 16 % moins cher. La CI régénère le corpus et recalcule les scores à chaque push, sans appeler l'API.
 - Code : https://github.com/m02xime/fr-pseudonymizer.
+
+### laravel-mcp-list-changed (2026)
+Paquet Laravel open source publié sur Packagist (m02xime/laravel-mcp-list-changed, v1.0.0, licence MIT) : les serveurs laravel/mcp préviennent les clients connectés quand leurs outils, prompts ou ressources changent (notifications MCP list_changed sur subscriptions/listen). Par défaut, un client garde l'ancienne liste d'outils jusqu'à expiration de son cache ou reconnexion.
+- Né d'une pull request de Maxime au paquet officiel laravel/mcp (PR #436, pour l'issue #355). Les mainteneurs ont préféré garder le cœur léger et lui ont suggéré de la publier en paquet séparé, ce qu'il a fait.
+- Opt-in et sans patcher le cœur : un trait StreamsListChanged surcharge Server::start() et remplace subscriptions/listen via l'API publique Server::addMethod().
+- Respecte la spécification MCP 2026-07-28 : le serveur n'acquitte et n'envoie que les notifications demandées par le client et déclarées par le serveur, chacune avec son identifiant d'abonnement.
+- HTTP uniquement (stdio garde le comportement d'origine) ; pensé pour les runtimes longue durée (Octane, FrankenPHP, Swoole), pas pour PHP-FPM.
+- Qualité : Pest et Orchestra Testbench, PHPStan niveau max, Pint ; CI GitHub Actions sur 12 combinaisons (PHP 8.3 à 8.5, Laravel 12 et 13, dépendances minimales ou à jour).
+- Code : https://github.com/m02xime/laravel-mcp-list-changed. Paquet : https://packagist.org/packages/m02xime/laravel-mcp-list-changed.
 
 ### chesstrain (2026)
 Échiquier d'analyse d'échecs qui tourne entièrement dans le navigateur, avec Stockfish 19 compilé en WebAssembly. JavaScript en modules ES, sans framework, sans bundler ni dépendance (environ 5 500 lignes). Licence GPL-3.0.
@@ -74,12 +83,13 @@ CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
 
 ## Activité en chiffres
 - Pro (SI2P, GitLab) : ${proHeadline.fr} sur 5 dépôts, de novembre 2021 à aujourd'hui. Par année : 2021 : 35 · 2022 : 440 · 2023 : 230 · 2024 : 524 · 2025 : 457 · 2026 : 947.
-- Perso : 24 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 13 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
+- Perso : 25 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 14 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
 
 ## IA et machine learning
 - mcp-lettrage : serveur MCP public de lettrage bancaire avec suite d'evals (voir Projets personnels).
 - mcp-evals : outil open source qui mesure si un serveur MCP améliore vraiment un agent (voir Projets personnels).
 - fr-pseudonymizer : pseudonymisation RGPD de textes français, règles à clé de contrôle + Claude, avec evals (voir Projets personnels).
+- laravel-mcp-list-changed : paquet Laravel open source, né d'une PR à laravel/mcp, qui envoie aux clients MCP les notifications de changement d'outils (voir Projets personnels).
 - Serveur MCP de l'ERP de SI2P (voir Expérience) : lecture seule, OAuth, jetons révocables, journal d'audit, cloisonnement par société. Et un second serveur MCP pour traiter les tickets internes avec un agent.
 - wend : agent IA local (Ollama) avec interface web, mémoire persistante, RAG sur fichiers et boucle d'outils en deux passes (Python, FastAPI).
 - cerveau : hub de veille IA (LLM, RAG, agents, MCP) avec un playground LLM branchable sur un modèle local ou un fournisseur compatible (Next.js 16, React 19).
