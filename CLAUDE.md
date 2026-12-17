@@ -13,6 +13,8 @@ Portfolio pro de m02xime : **full-stack produit + IA**. Pièce maîtresse : Nyxa
 - Toute chaîne visible passe par l'i18n ; une clé ajoutée en FR l'est aussi en EN.
 - Une démo = un dossier `demos/<nom>/` autonome, chargé en dynamique (pas d'impact sur le LCP).
 - Commits préfixés par le ticket : `T-003: ...`. Chaque commit indique sa vérification dans une ligne `Verified: e2e | unit | manual | none`.
+- Aucune attribution à Claude dans les commits et les PR : pas de ligne `Co-Authored-By: Claude …`, `Claude-Session` ni « Generated with Claude Code ».
+- Auteur et committer = le propriétaire du dépôt, jamais `Claude <noreply@anthropic.com>` : si `git config user.email` renvoie cette adresse, reprendre le nom et l'e-mail des commits humains existants (`git log --no-merges --format='%an <%ae>'`) et committer avec `git -c user.name="…" -c user.email="…" commit`.
 
 ## Vérification (obligatoire avant de dire « fini »)
 1. Utiliser le skill `verify` : lancer le site et le parcourir comme un utilisateur.
