@@ -82,7 +82,7 @@ CRM/ERP SaaS multi-organisations, conçu et construit par Maxime en TypeScript.
 - L'IA accélère : il conçoit des serveurs MCP (celui de l'ERP de SI2P est en production) et travaille avec des agents IA (Claude Code, Cursor) sous des règles écrites — ce qu'ils peuvent toucher, ce qu'ils doivent vérifier — avec des hooks qui lancent les tests et une relecture par un agent en contexte vierge avant chaque commit. Le suivi de projet est en Markdown versionné, synchronisé dans Obsidian.
 
 ## Activité en chiffres
-- Pro (SI2P, GitLab) : ${proHeadline.fr} sur 5 dépôts, de novembre 2021 à aujourd'hui. Par année : 2021 : 35 · 2022 : 440 · 2023 : 230 · 2024 : 524 · 2025 : 457 · 2026 : 947.
+- Pro (SI2P) : ${proHeadline.fr} sur 5 dépôts, de novembre 2021 à aujourd'hui. Par année, sur les 5 dépôts (toutes branches, merges compris) : 2021 : 61 · 2022 : 616 · 2023 : 400 · 2024 : 788 · 2025 : 774 · 2026 : 1 390, soit 4 029 commits, dont 3 671 sur l'ERP Orion.
 - Perso : 25 projets démarrés depuis 2023 (1 en 2023, 3 en 2024, 7 en 2025, 14 en 2026). Stack commune aux deux : PHP, TypeScript, Python, SQL.
 
 ## IA et machine learning

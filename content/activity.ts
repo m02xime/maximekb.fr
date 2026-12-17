@@ -10,7 +10,7 @@ export const YEARS = [2021, 2022, 2023, 2024, 2025, 2026] as const;
 export const pro = {
   org: "SI2P",
   /** Commits par année, tous dépôts confondus. */
-  commits: { 2021: 35, 2022: 440, 2023: 230, 2024: 524, 2025: 457, 2026: 947 } as Record<(typeof YEARS)[number], number>,
+  commits: { 2021: 61, 2022: 616, 2023: 400, 2024: 788, 2025: 774, 2026: 1390 } as Record<(typeof YEARS)[number], number>,
   mergeRequests: 94,
   repos: 5,
   since: "2021-11",
@@ -20,11 +20,11 @@ export const pro = {
  * Chiffres arrondis affichés partout (accueil, encart, CV, méthode, chat) : source unique.
  * Arrondis vers le bas à partir des chiffres GitLab ci-dessus (garanti par tests/profile-facts.test.ts).
  */
-export const headline = { commits: 2600, mergeRequests: 90 };
+export const headline = { commits: 3600, mergeRequests: 90 };
 
 const fmt = (n: number, lang: "fr" | "en") => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US").format(n).replace(/ /g, " ");
 
-/** « plus de 2 600 commits » */
+/** « plus de 3 600 commits » : vrai pour Orion seul (3 671) comme pour les 5 dépôts (4 029). */
 export const commitsText: T = {
   fr: `plus de ${fmt(headline.commits, "fr")} commits`,
   en: `${fmt(headline.commits, "en")}+ commits`,
@@ -34,7 +34,7 @@ export const mrText: T = {
   fr: `plus de ${headline.mergeRequests} merge requests`,
   en: `${headline.mergeRequests}+ merge requests`,
 };
-/** « plus de 2 600 commits · plus de 90 merge requests » */
+/** « plus de 3 600 commits · plus de 90 merge requests » */
 export const proHeadline: T = { fr: `${commitsText.fr} · ${mrText.fr}`, en: `${commitsText.en} · ${mrText.en}` };
 
 export type Category = "ai" | "creative" | "product" | "tool" | "game";

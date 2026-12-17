@@ -13,15 +13,15 @@ const knowledgeSection = (name: string) =>
   readFileSync(join(process.cwd(), "content/knowledge.ts"), "utf8").split(`### ${name} `)[1]!.split("\n### ")[0]!;
 
 describe("faits du profil (T-019)", () => {
-  it("les chiffres arrondis ne dépassent jamais les chiffres GitLab", () => {
+  it("les chiffres arrondis ne dépassent jamais les commits comptés", () => {
     expect(headline.commits).toBeLessThanOrEqual(proTotal());
     expect(headline.mergeRequests).toBeLessThanOrEqual(pro.mergeRequests);
-    expect(commitsText.fr).toBe("plus de 2 600 commits");
+    expect(commitsText.fr).toBe("plus de 3 600 commits");
     expect(mrText.en).toBe("90+ merge requests");
   });
 
   it("une seule version des chiffres : plus d'anciens totaux affichés", () => {
-    expect(source).not.toMatch(/2[\s  ,.]?287|~\s?2[\s ,.]?300|\b83 merge|\b94 merge|2 633 commits/);
+    expect(source).not.toMatch(/2[\s  ,.]?600 commits|2[\s  ,.]?287|~\s?2[\s ,.]?300|\b83 merge|\b94 merge|2 633 commits/);
     expect(experience.summary.fr).toContain(commitsText.fr);
     expect(method.find((m) => m.id === "livraison")!.proof.en).toContain(mrText.en);
   });

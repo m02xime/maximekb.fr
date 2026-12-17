@@ -4,7 +4,7 @@ import { projects } from "@/content/profile";
 
 describe("panneau « deux terrains de jeu »", () => {
   it("les commits pro par année retombent sur le total GitLab (2 633)", () => {
-    expect(proTotal()).toBe(2633);
+    expect(proTotal()).toBe(4029);
   });
 
   it("les projets perso par année et par domaine couvrent tous les projets, sans doublon", () => {
